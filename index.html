@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhishek Sharma | AI QA & Performance Engineer</title>
+  <meta name="description" content="Abhishek Sharma, AI QA and Performance Engineer in Pune, India. 4.5 years of load testing, test automation and AI system testing on PwC programmes.">
+  <meta name="theme-color" content="#F4F6FA">
+  <meta property="og:title" content="Abhishek Sharma | AI QA & Performance Engineer">
+  <meta property="og:description" content="I test AI systems and make software fast under load.">
+  <meta property="og:image" content="https://mrabhisheksharma.vercel.app/assets/img/abhishek.webp">
+  <meta property="og:url" content="https://mrabhisheksharma.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://mrabhisheksharma.vercel.app/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark") t = "light";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="Abhishek Sharma, back to top">
+      <span class="nav__mark" aria-hidden="true">AS</span>
+      <span>Abhishek Sharma</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#demo">Live demo</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="i-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn--small" href="#contact">Get in touch</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-name">
+      <canvas class="hero__net" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__status">
+            <span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Pune, India</span>
+            <span class="pill pill--live"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+          </p>
+          <h1 class="hero__name" id="hero-name">Abhishek<br>Sharma</h1>
+          <p class="hero__role" aria-live="polite">
+            <span class="sr-only">AI QA Engineer and Performance Engineer</span>
+            <span class="type" aria-hidden="true" data-words="AI QA Engineer|Performance Engineer"></span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero__lede">I test AI systems and make software fast under load. For 4.5 years on PwC programmes, from JMeter scripts to load tests of LLM APIs and MCP servers.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#work">View projects</a>
+            <a class="btn btn--ghost" href="resume/Abhishek_Sharma_AI_QA_Engineer_Resume.pdf" download>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+              Download resume
+            </a>
+          </div>
+        </div>
+        <figure class="hero__portrait">
+          <img src="assets/img/abhishek.webp" width="600" height="900" alt="Abhishek Sharma in a dark double-breasted suit">
+        </figure>
+      </div>
+
+      <dl class="telemetry">
+        <div class="glow"><dt>Experience</dt><dd><b>4.5</b> yrs<small>QA and performance work on PwC programmes</small></dd></div>
+        <div class="glow"><dt>Scripting effort</dt><dd><b>~90%</b> less<small>with my HAR-to-JMX script generator</small></dd></div>
+        <div class="glow"><dt>Page loads</dt><dd><b>8×</b> faster<small>after database query fixes I traced</small></dd></div>
+        <div class="glow"><dt>Team adoption</dt><dd><b>6</b> engineers<small>use test tooling I built</small></dd></div>
+      </dl>
+    </section>
+
+    <!-- LIVE TEST CONSOLE -->
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <h2 id="demo-title">Watch a test run</h2>
+        <p>Two short simulations of my day-to-day work. Pick one and press run.</p>
+      </div>
+
+      <div class="console glow-scope">
+        <div class="console__bar">
+          <div class="tabs" role="tablist" aria-label="Simulation">
+            <button role="tab" id="tab-ai" aria-selected="true" aria-controls="panel-ai">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+              AI regression pipeline
+            </button>
+            <button role="tab" id="tab-load" aria-selected="false" aria-controls="panel-load" tabindex="-1">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.3"/></svg>
+              Load test
+            </button>
+          </div>
+          <p class="console__note">Simulated with sample numbers. No client data.</p>
+        </div>
+
+        <!-- AI pipeline panel -->
+        <div class="panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai">
+          <div class="panel__head">
+            <p class="panel__lede">A recorded browser flow becomes a load test, an AI-checked analysis and an emailed report, with no manual steps.</p>
+            <div class="panel__controls">
+              <label class="switch">
+                <input type="checkbox" id="ai-regress">
+                <span class="switch__track" aria-hidden="true"></span>
+                Ship a slower build
+              </label>
+              <button class="btn btn--run" type="button" id="ai-run">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Run pipeline</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flow" id="flow" style="--p:0">
+            <div class="flow__track" aria-hidden="true"><span class="flow__fill"></span><span class="flow__packet"></span></div>
+            <span class="flow__handoff" data-hop="0" aria-hidden="true">6 recorded flows</span>
+            <span class="flow__handoff" data-hop="1" aria-hidden="true">42 transactions</span>
+            <span class="flow__handoff" data-hop="2" aria-hidden="true">128k samples</span>
+            <span class="flow__handoff" data-hop="3" aria-hidden="true">AI summary</span>
+            <ol class="flow__steps" id="pipe">
+              <li class="step" data-stage="0">
+                <span class="step__icon">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><circle cx="12" cy="14.3" r="3"/><circle class="fill" cx="12" cy="14.3" r="1.1"/></svg>
+                  <span class="step__badge" aria-hidden="true"></span>
+                </span>
+                <span class="step__text"><b>Capture HAR</b><span class="chips"><i>DevTools</i><i>HAR</i></span></span>
+              </li>
+              <li class="step" data-stage="1">
+                <span class="step__icon">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m10 12-2 2.2 2 2.2M14 12l2 2.2-2 2.2"/></svg>
+                  <span class="step__badge" aria-hidden="true"></span>
+                </span>
+                <span class="step__text"><b>Generate JMX</b><span class="chips"><i>Python</i><i>JMeter</i></span></span>
+              </li>
+              <li class="step" data-stage="2">
+                <span class="step__icon">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.3"/><path d="M6.6 9.2l1.2.7M12 5.2v1.4M17.4 9.2l-1.2.7"/></svg>
+                  <span class="step__badge" aria-hidden="true"></span>
+                </span>
+                <span class="step__text"><b>Run load in CI</b><span class="chips"><i>Azure DevOps</i><i>BlazeMeter</i></span></span>
+              </li>
+              <li class="step" data-stage="3">
+                <span class="step__icon">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v6c0 1.4 2.9 2.5 6.5 2.5M3.5 11.5v6c0 1.4 2.9 2.5 6.5 2.5M16.5 5.5v3.5"/><path d="M18 12.5l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/></svg>
+                  <span class="step__badge" aria-hidden="true"></span>
+                </span>
+                <span class="step__text"><b>Analyse with RAG</b><span class="chips"><i>OpenAI / Claude</i><i>Vector DB</i></span></span>
+              </li>
+              <li class="step" data-stage="4">
+                <span class="step__icon">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-7.5L3 9.5z"/></svg>
+                  <span class="step__badge" aria-hidden="true"></span>
+                </span>
+                <span class="step__text"><b>Email the report</b><span class="chips"><i>AI agent</i><i>Outlook</i></span></span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="panel__body">
+            <div class="report glow" id="ai-report">
+              <p class="report__empty">Press <b>Run pipeline</b> to see the report for build 1427. Turn on <b>Ship a slower build</b> to watch the gate catch a regression.</p>
+            </div>
+            <div class="log" aria-live="polite" aria-label="Pipeline log"><ol id="ai-log"></ol></div>
+          </div>
+        </div>
+
+        <!-- Load test panel -->
+        <div class="panel" role="tabpanel" id="panel-load" aria-labelledby="tab-load" hidden>
+          <div class="panel__head">
+            <div>
+              <p class="panel__lede">Ramp to 500 virtual users, find the bottleneck, fix it and run again.</p>
+              <p class="panel__aside">Filling a performance testing role? <a class="link" href="resume/Abhishek_Sharma_Performance_Engineer_Resume.pdf" download>Get the resume focused on load and performance work</a></p>
+            </div>
+            <div class="panel__controls">
+              <button class="btn btn--run" type="button" id="load-run">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Run load test</span>
+              </button>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi glow"><span>Virtual users</span><output id="k-vus">0</output></div>
+            <div class="kpi glow" id="kpi-p95"><span>Response time, p95</span><output id="k-p95">0 ms</output></div>
+            <div class="kpi glow"><span>Throughput</span><output id="k-tps">0 req/s</output></div>
+            <div class="kpi glow" id="kpi-err"><span>Error rate</span><output id="k-err">0.00%</output></div>
+          </div>
+          <div class="panel__body">
+            <div class="chart">
+              <canvas id="load-chart" aria-label="Chart of virtual users and p95 response time over the test run" role="img"></canvas>
+              <ul class="chart__legend" aria-hidden="true">
+                <li class="l-vus">Virtual users</li>
+                <li class="l-p95">p95 response time</li>
+                <li class="l-sla">SLA 800 ms</li>
+              </ul>
+              <p class="chart__empty" id="chart-empty"><span>Press <b>Run load test</b> to start. It takes about 20 seconds.</span></p>
+              <div class="alert" id="load-alert" hidden>
+                <p class="alert__title">Bottleneck found</p>
+                <p>p95 crossed the 800 ms SLA at around 300 users. Traces point to an unindexed query behind the reports page.</p>
+                <button class="btn btn--warn" type="button" id="load-fix">Apply query fix and re-run</button>
+              </div>
+              <div class="result" id="load-result" hidden>
+                <p class="result__big"><b id="r-before">1,840 ms</b> to <b id="r-after">230 ms</b></p>
+                <p>p95 at 500 users after the fix. That is <strong>8× faster</strong>, with zero errors.</p>
+              </div>
+            </div>
+            <div class="log" aria-live="polite" aria-label="Test log"><ol id="load-log"></ol></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Tools and test programmes from my PwC client work. The diagrams are simplified and contain no client data.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card--feature glow reveal">
+          <p class="card__meta">Waynautic Technologies, client PwC <span class="sep" aria-hidden="true"></span> 2024 to now</p>
+          <h3>AI Performance Engineering Platform</h3>
+          <p>An in-house framework I co-designed that runs the whole performance-testing cycle on its own: scripts from recorded traffic, AI-assisted correlation, CI runs, analysis and a report sent to stakeholders.</p>
+          <ul class="ticks">
+            <li>Rule-based correlation with an AI fallback for the dynamic values the rules miss</li>
+            <li>A RAG app over past benchmarks that writes run summaries and bottleneck explanations, with every figure checked against raw metrics</li>
+            <li>A GenAI comparison engine in the Azure DevOps pipeline that flags regressions after every build, across multiple services</li>
+          </ul>
+          <ul class="tags" aria-label="Tools">
+            <li>Python</li><li>JMeter</li><li>BlazeMeter</li><li>Azure DevOps</li><li>GitHub Actions</li><li>PostgreSQL</li><li>OpenAI / Claude</li><li>Vector DB</li>
+          </ul>
+          <a class="card__cta" href="#demo" data-open-tab="tab-ai">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Watch it run in the live demo
+          </a>
+        </article>
+
+        <article class="card glow reveal">
+          <p class="card__meta">Python tool, built by me</p>
+          <h3>JMeter Script Creator</h3>
+          <p>Turns recorded browser traffic into ready-to-run JMeter test plans, so scripts keep up with every UI change.</p>
+          <ol class="mini-flow" aria-label="How it works">
+            <li><span>HAR file</span></li>
+            <li><span>Parse requests</span></li>
+            <li><span>Correlation rules</span></li>
+            <li><span>Transactions</span></li>
+            <li class="is-out"><span>JMX test plan</span></li>
+          </ol>
+          <div class="stats">
+            <p><b>~90%</b> less effort creating and maintaining scripts</p>
+            <p><b>6</b> engineers on my team use it</p>
+          </div>
+        </article>
+
+        <article class="card glow reveal">
+          <p class="card__meta">AI systems testing</p>
+          <h3>LLM and MCP load testing</h3>
+          <p>Load tests for LLM-backed APIs and MCP servers, tracking how latency grows as more users arrive at once.</p>
+          <figure class="viz viz--llm">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Illustration: time to first token and p95 latency both rise as concurrency grows, p95 faster">
+              <g class="viz__grid"><path d="M30 20H310M30 55H310M30 90H310M30 125H310"/></g>
+              <path class="viz__line viz__line--p95" pathLength="1" d="M30 116 C110 112 170 96 220 70 S290 26 310 18"/>
+              <path class="viz__line viz__line--ttft" pathLength="1" d="M30 121 C120 119 190 110 240 96 S295 76 310 70"/>
+              <g class="viz__axis"><text x="30" y="144">1</text><text x="160" y="144" text-anchor="middle">Concurrent users</text><text x="310" y="144" text-anchor="end">100</text></g>
+            </svg>
+            <figcaption><span class="key key--p95">p95 latency</span><span class="key key--ttft">Time to first token</span><span class="viz__note">Illustrative</span></figcaption>
+          </figure>
+          <ul class="checks" aria-label="MCP checks">
+            <li>Tool discovery</li><li>Input and output schemas</li><li>Error handling</li><li>Behaviour under concurrent load</li>
+          </ul>
+        </article>
+
+        <article class="card glow reveal">
+          <p class="card__meta">Zensoft Services, client PwC <span class="sep" aria-hidden="true"></span> 2022 to 2024</p>
+          <h3>Workbench 1.0 to 2.0 migration</h3>
+          <p>Benchmarking, comparative load analysis and regression testing for PwC Data Services' platform migration. I traced slow pages to high-cost database queries and worked with developers to fix them.</p>
+          <figure class="viz viz--bars" aria-label="Page load time before and after the query fixes: 8 times faster">
+            <div class="bar"><span>Before</span><i style="--w:100%"></i></div>
+            <div class="bar bar--good"><span>After</span><i style="--w:12.5%"></i><b>8× faster</b></div>
+            <figcaption>Page load time, relative</figcaption>
+          </figure>
+          <ul class="tags" aria-label="Test types">
+            <li>Load</li><li>Stress</li><li>Endurance</li><li>Spike</li><li>Scalability</li>
+          </ul>
+        </article>
+
+        <article class="card card--wide glow reveal">
+          <div>
+            <p class="card__meta">Custom measurement</p>
+            <h3>Async event performance dashboard</h3>
+            <p>Standard tools couldn't time asynchronous events in the workflow. I made the JMeter scripts record the start time, end time and status of each event, then built Excel analytics for event latency, throughput and success rates.</p>
+            <ul class="tags" aria-label="Tools"><li>JMeter</li><li>Excel</li></ul>
+          </div>
+          <figure class="viz viz--events" aria-label="Illustration: asynchronous events shown as bars on a timeline, one of them failed">
+            <div class="ev" style="--s:2%;--l:34%"><span>Upload</span></div>
+            <div class="ev" style="--s:12%;--l:52%"><span>Validate</span></div>
+            <div class="ev ev--bad" style="--s:30%;--l:22%"><span>Notify</span></div>
+            <div class="ev" style="--s:40%;--l:56%"><span>Process</span></div>
+            <div class="ev" style="--s:66%;--l:30%"><span>Report</span></div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW I TEST -->
+    <section class="section section--alt" id="approach" aria-labelledby="approach-title">
+      <div class="section-head">
+        <h2 id="approach-title">How I test</h2>
+        <p>The checks I run on AI features, and the load shapes I use for performance work.</p>
+      </div>
+      <div class="approach">
+        <div class="approach__col">
+          <h3>AI systems</h3>
+          <ul class="approach__list">
+            <li class="glow"><b>Output accuracy</b><span>AI answers checked against source data for wrong or invented figures.</span></li>
+            <li class="glow"><b>Tool and MCP contracts</b><span>Tool discovery, schema validation, error paths and edge inputs.</span></li>
+            <li class="glow"><b>Performance under load</b><span>Latency, time to first token, p95/p99 and concurrency limits.</span></li>
+            <li class="glow"><b>Agent workflow reliability</b><span>Multi-step runs, retries, timeouts and graceful failure.</span></li>
+            <li class="glow"><b>Prompt regression</b><span>Fixed prompt sets re-run after every prompt or model change.</span></li>
+            <li class="glow"><b>Observability</b><span>Step-level tracing to see exactly where a run went wrong.</span></li>
+          </ul>
+        </div>
+        <div class="approach__col">
+          <h3>Performance</h3>
+          <ul class="approach__list approach__list--shapes">
+            <li class="glow"><b>Load</b><span>Expected peak traffic against SLAs: response time, throughput, errors.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 26 L20 6 H60 L78 26"/></svg></li>
+            <li class="glow"><b>Stress</b><span>Step the load up until something breaks, then watch recovery.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 26 H14 V21 H26 V16 H38 V11 H50 V6 H62"/><circle class="shape__x" cx="66" cy="6" r="2.6"/></svg></li>
+            <li class="glow"><b>Spike</b><span>Sudden surges of users and how fast the system settles.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 20 H32 L38 3 L44 20 H78"/></svg></li>
+            <li class="glow"><b>Endurance (soak)</b><span>Long runs that expose slow degradation and resource leaks.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 26 L8 11 H78"/><path class="shape__fade" d="M30 15 C45 16 60 18 78 21"/></svg></li>
+            <li class="glow"><b>Scalability and benchmarking</b><span>Behaviour as users and data grow; release-to-release comparisons.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 26 L8 20 H26 L32 13 H52 L58 6 H78"/></svg></li>
+            <li class="glow"><b>LLM and AI workloads</b><span>Time to first token, p95/p99 and concurrency limits for LLM APIs and MCP tools.</span>
+              <svg class="shape" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 24 C32 23 52 18 78 4"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="section-head">
+        <h2 id="exp-title">Experience</h2>
+        <p>From data science, to 4.5 years of performance engineering, to testing the AI systems themselves.</p>
+      </div>
+      <div class="exp">
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job__meta">
+              <p class="job__when">Nov 2024 to now</p>
+              <p class="job__org">Waynautic Technologies</p>
+              <span class="client">Client: PwC</span>
+            </div>
+            <div class="job__main">
+              <h3>Performance Test Engineer</h3>
+              <ul class="ticks">
+                <li>Own end-to-end performance engineering for PwC Managed Data Services (SaaS): strategy, workload modelling, scripting, execution, analysis and reporting.</li>
+                <li>Co-designed the AI Performance Engineering Platform: HAR-to-JMX generation, AI correlation, RAG analysis with hallucination checks, and agentic reporting.</li>
+                <li>Test MCP servers and tools for function and performance, and load-test LLM-backed APIs for time to first token, p95/p99 and error rates.</li>
+                <li>Automate UI and API checks with Playwright and Postman in GitHub Actions; run functional regression and exploratory testing, and support major production releases.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="job__meta">
+              <p class="job__when">Jun 2022 to Nov 2024</p>
+              <p class="job__org">Zensoft Services Pvt. Ltd.</p>
+              <span class="client">Client: PwC</span>
+            </div>
+            <div class="job__main">
+              <h3>Performance Test Engineer</h3>
+              <ul class="ticks">
+                <li>Designed and ran load, stress, endurance, spike and scalability tests for enterprise web and API applications on PwC Data Services' Workbench 2.0.</li>
+                <li>Led benchmarking, comparative load analysis and regression testing for the migration from Workbench 1.0 to 2.0.</li>
+                <li>Found high-cost database queries and worked with developers to fix them, making page loads up to 8× faster.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="job__meta">
+              <p class="job__when">Aug 2021 to Nov 2021</p>
+              <p class="job__org">Osmotiv Labs</p>
+              <span class="client client--plain">Internship</span>
+            </div>
+            <div class="job__main">
+              <h3>Python and Data Science Intern</h3>
+              <ul class="ticks">
+                <li>Worked hands-on with Python for data analysis and preparation.</li>
+                <li>Applied and compared different machine learning algorithms, learning how to choose, train and evaluate models for a problem.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="learn">
+          <h3 class="learn__title">Education and research</h3>
+          <ul class="learn__cards">
+            <li class="glow">
+              <span class="learn__year">2021</span>
+              <b>PG Diploma in Data Science</b>
+              <span>Lajpat Rai DAV College, Jagraon, Punjab</span>
+            </li>
+            <li class="glow">
+              <span class="learn__year">2020</span>
+              <b>Bachelor of Computer Applications</b>
+              <span>Lajpat Rai DAV College, Jagraon, Punjab</span>
+            </li>
+            <li class="glow">
+              <span class="learn__year">Research paper</span>
+              <b>Predictive Modeling for Phishing Detection: A Supervised Learning Approach</b>
+              <a class="link" href="https://drive.google.com/file/d/1u_KDxdh4zAeEZKcqMEHOqSV1kt7kaUff/view?usp=sharing" target="_blank" rel="noopener">Read the paper</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+        <p>Everything in one place. The tools I use most are highlighted.</p>
+      </div>
+      <div class="skills">
+        <div class="skill glow"><h3>AI systems and GenAI</h3><ul class="tags"><li class="is-core">MCP server and tool testing</li><li class="is-core">LLM API load testing</li><li class="is-core">RAG</li><li>OpenAI</li><li>Claude</li><li>Vector DB</li><li>Agentic workflows</li><li>Prompt engineering</li><li>Hallucination checks</li></ul></div>
+        <div class="skill glow"><h3>Performance testing</h3><ul class="tags"><li class="is-core">Apache JMeter</li><li class="is-core">BlazeMeter</li><li class="is-core">Workload modelling</li><li>Correlation</li><li>Load</li><li>Stress</li><li>Endurance</li><li>Spike</li><li>Scalability</li><li>Benchmarking</li><li>CI/CD performance gates</li></ul></div>
+        <div class="skill glow"><h3>Test automation</h3><ul class="tags"><li class="is-core">Playwright</li><li class="is-core">Python</li><li>Selenium</li><li>Postman</li><li>Bruno</li><li>REST API testing</li><li>JavaScript</li></ul></div>
+        <div class="skill glow"><h3>Monitoring and diagnosis</h3><ul class="tags"><li class="is-core">Azure Application Insights</li><li>Datadog</li><li>Grafana</li><li>Fiddler</li><li>Chrome DevTools</li><li>Lighthouse</li><li>HAR analysis</li></ul></div>
+        <div class="skill glow"><h3>CI/CD and AI dev tools</h3><ul class="tags"><li class="is-core">Azure DevOps</li><li class="is-core">GitHub Actions</li><li>Git</li><li>GitHub Copilot</li><li>Cursor</li><li>Claude</li></ul></div>
+        <div class="skill glow"><h3>Data and backend</h3><ul class="tags"><li>SQL</li><li>PostgreSQL</li><li>SQLite</li><li>FastAPI</li><li>Django</li><li>Next.js</li><li>Groovy</li></ul></div>
+        <div class="skill glow"><h3>Functional QA</h3><ul class="tags"><li>Functional regression</li><li>Exploratory testing</li><li>Production release support</li></ul></div>
+        <div class="skill glow"><h3>Platforms</h3><ul class="tags"><li>Windows</li><li>Linux</li><li>AWS</li><li>Azure</li></ul></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications" aria-labelledby="cert-title">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="cert-title">Certifications</h2>
+          <p>16 Infosys certifications and courses in generative AI, agentic AI, Azure AI and Python. These six matter most for testing AI systems.</p>
+        </div>
+        <a class="btn btn--ghost" href="certifications.html">View all 16</a>
+      </div>
+      <ul class="certs">
+        <li class="cert" data-cats="genai">
+          <button class="cert__open glow" type="button" data-title="Infosys Certified Professional: Generative AI for All" data-meta="Completed Dec 2025, valid till Dec 2027" data-pdf="Certifications/Infosys%20Certified%20Professional%20-%20Generative%20AI%20for%20All.pdf" data-img="assets/certs/infosys-certified-professional-generative-ai-for-all.webp">
+            <img src="assets/certs/infosys-certified-professional-generative-ai-for-all-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge">Certification</span><b>Infosys Certified Professional: Generative AI for All</b><span class="cert__meta">Completed Dec 2025, valid till Dec 2027</span><span class="cert__cats">Generative AI</span></span>
+          </button>
+        </li>
+        <li class="cert" data-cats="genai">
+          <button class="cert__open glow" type="button" data-title="Infosys Certified Applied Generative AI Professional" data-meta="Completed Nov 2025, valid till Nov 2027" data-pdf="Certifications/Infosys%20Certified%20Applied%20Generative%20AI.pdf" data-img="assets/certs/infosys-certified-applied-generative-ai.webp">
+            <img src="assets/certs/infosys-certified-applied-generative-ai-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge">Certification</span><b>Infosys Certified Applied Generative AI Professional</b><span class="cert__meta">Completed Nov 2025, valid till Nov 2027</span><span class="cert__cats">Generative AI</span></span>
+          </button>
+        </li>
+        <li class="cert" data-cats="agentic">
+          <button class="cert__open glow" type="button" data-title="Agentic AI for Developers and Architects" data-meta="Completed Jan 2026" data-pdf="Certifications/Agentic%20AI%20for%20Developers%20and%20Architects.pdf" data-img="assets/certs/agentic-ai-for-developers-and-architects.webp">
+            <img src="assets/certs/agentic-ai-for-developers-and-architects-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge cert__badge--course">Course</span><b>Agentic AI for Developers and Architects</b><span class="cert__meta">Completed Jan 2026</span><span class="cert__cats">Agentic AI</span></span>
+          </button>
+        </li>
+        <li class="cert" data-cats="langchain">
+          <button class="cert__open glow" type="button" data-title="Introduction to LangChain for Test Automation" data-meta="Completed Dec 2025" data-pdf="Certifications/Introduction%20to%20LangChain%20for%20Test%20Automation.pdf" data-img="assets/certs/introduction-to-langchain-for-test-automation.webp">
+            <img src="assets/certs/introduction-to-langchain-for-test-automation-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge cert__badge--course">Course</span><b>Introduction to LangChain for Test Automation</b><span class="cert__meta">Completed Dec 2025</span><span class="cert__cats">LangChain</span></span>
+          </button>
+        </li>
+        <li class="cert" data-cats="azure">
+          <button class="cert__open glow" type="button" data-title="AI-900: Microsoft Azure AI Fundamentals" data-meta="Completed Jan 2026" data-pdf="Certifications/AI-900%20Microsoft%20Azure%20AI%20Fundamentals.pdf" data-img="assets/certs/ai-900-microsoft-azure-ai-fundamentals.webp">
+            <img src="assets/certs/ai-900-microsoft-azure-ai-fundamentals-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge cert__badge--course">Course</span><b>AI-900: Microsoft Azure AI Fundamentals</b><span class="cert__meta">Completed Jan 2026</span><span class="cert__cats">Azure AI</span></span>
+          </button>
+        </li>
+        <li class="cert" data-cats="genai rai">
+          <button class="cert__open glow" type="button" data-title="Prompt Engineering and Responsible AI for Developers" data-meta="Completed Dec 2025" data-pdf="Certifications/Prompt%20Engineering%20and%20Responsible%20AI%20for.pdf" data-img="assets/certs/prompt-engineering-and-responsible-ai-for.webp">
+            <img src="assets/certs/prompt-engineering-and-responsible-ai-for-sm.webp" width="520" height="367" loading="lazy" alt="">
+            <span class="cert__body"><span class="cert__badge cert__badge--course">Course</span><b>Prompt Engineering and Responsible AI for Developers</b><span class="cert__meta">Completed Dec 2025</span><span class="cert__cats">Generative AI, Responsible AI</span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- BEYOND WORK -->
+    <section class="section section--alt" id="beyond" aria-labelledby="beyond-title">
+      <div class="section-head">
+        <h2 id="beyond-title">Beyond work</h2>
+        <p>Things I build and do outside client projects.</p>
+      </div>
+      <ul class="beyond">
+        <li class="glow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="m9 15 2 2 4-4"/></svg>
+          <h3>HabitLoop</h3>
+          <p>A habit tracker I built that works like a journal.</p>
+          <a class="link" href="https://github.com/mrabhisheksharma/HabitLoop" target="_blank" rel="noopener">See the code</a>
+        </li>
+        <li class="glow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>
+          <h3>Silver Alert System</h3>
+          <p>A Python bot that sends me silver price changes and indicators on Telegram every day.</p>
+          <a class="link" href="https://github.com/mrabhisheksharma/silver-alert-system" target="_blank" rel="noopener">See the code</a>
+        </li>
+        <li class="glow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.3" cy="6.7" r="1"/></svg>
+          <h3>Guides on Instagram</h3>
+          <p>I make short guides on putting AI tools to work for everyday tasks.</p>
+        </li>
+        <li class="glow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13V7a1 1 0 0 1 1-1h3l6-3v16l-6-3H5a1 1 0 0 1-1-1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg>
+          <h3>Before IT</h3>
+          <p>Social media marketing and page management, then freelance work in web scraping, Python and WordPress.</p>
+        </li>
+        <li class="glow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg>
+          <h3>Learning now</h3>
+          <p>Generative AI, Python automation, Docker, Azure and DevOps.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <h2 id="contact-title">Hiring for QA or performance? Let's talk.</h2>
+        <p>Email is the quickest way to reach me. LinkedIn works too.</p>
+        <div class="contact__email">
+          <a href="mailto:abhishek62554@gmail.com">abhishek62554@gmail.com</a>
+          <button class="copy" type="button" data-copy="abhishek62554@gmail.com" aria-label="Copy email address">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="contact__cta">
+          <a class="btn" href="mailto:abhishek62554@gmail.com">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/mrabhisheksharma" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+            Message on LinkedIn
+          </a>
+        </div>
+        <ul class="contact__more">
+          <li><a class="link" href="resume/Abhishek_Sharma_AI_QA_Engineer_Resume.pdf" download>Download resume</a></li>
+          <li><a class="link" href="resume/Abhishek_Sharma_Performance_Engineer_Resume.pdf" download>Performance-focused resume</a></li>
+          <li><a class="link" href="https://github.com/mrabhisheksharma" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Abhishek Sharma</p>
+    <p>Designed, built and tested by me.</p>
+    <a class="link" href="#top">Back to top</a>
+  </footer>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__head">
+      <h2 id="viewer-title"></h2>
+      <button class="viewer__close" type="button" aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <img class="viewer__img" src="" width="1000" height="706" alt="">
+    <div class="viewer__foot">
+      <p class="viewer__meta"></p>
+      <a class="btn btn--ghost" href="" target="_blank" rel="noopener">Open PDF</a>
+    </div>
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/console.js" defer></script>
+  <script src="assets/js/certs.js" defer></script>
+  <script type="module" src="assets/js/hero-net.js"></script>
+</body>
+</html>
