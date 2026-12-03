@@ -39,6 +39,7 @@
   --pass-rgb: 75 227 160; --warn-rgb: 246 181 70; --fail-rgb: 242 113 107; --trace-rgb: 127 166 255;
   --ink-rgb: 14 20 36; --ink2-rgb: 19 27 47; --ink3-rgb: 26 36 64; --text-rgb: 231 235 243; --shadow-rgb: 0 0 0;
   --glow-alpha: .08;
+  --glow-rgb: 75 227 160;   /* spotlight colour */
   color-scheme: dark;
 
   --sans: "Bricolage", ui-sans-serif, system-ui, sans-serif;
@@ -67,7 +68,8 @@
   --on-pass: #FFFFFF; --on-warn: #FFFFFF; --on-fail: #FFFFFF;
   --pass-rgb: 10 127 85; --warn-rgb: 168 106 8; --fail-rgb: 201 56 58; --trace-rgb: 47 91 211;
   --ink-rgb: 244 246 250; --ink2-rgb: 255 255 255; --ink3-rgb: 235 239 246; --text-rgb: 16 24 48; --shadow-rgb: 30 45 80;
-  --glow-alpha: .17;
+  --glow-alpha: .2;
+  --glow-rgb: 52 211 153;   /* brighter mint, reads fresh on white */
   color-scheme: light;
 }
 /* The terminal log stays dark in both themes */
@@ -416,13 +418,13 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .step.is-done .chips i, .step.is-running .chips i { color: var(--text); }
 
 /* ---------- Hover: spotlight on surfaces ---------- */
-.glow { position: relative; }
+/* The spotlight sits behind the card's text (z-index -1 inside an isolated card), so text stays crisp */
+.glow { position: relative; isolation: isolate; }
 .glow::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity .35s;
   background:
-    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--pass-rgb) / var(--glow-alpha)), transparent 65%);
-  box-shadow: inset 0 0 0 1px rgb(var(--pass-rgb) / .0);
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow-rgb) / var(--glow-alpha)), transparent 65%);
 }
 .glow:hover::after { opacity: 1; }
 .glow { --edge: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--pass-rgb) / .55), transparent 70%); }
@@ -654,7 +656,6 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
   transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s;
-  will-change: transform;
   box-shadow: 0 5px 0 var(--line), 0 18px 30px -18px rgb(var(--shadow-rgb) / .35);
 }
 .tilt.is-tilting { transition: transform .12s ease-out, box-shadow .4s ease, border-color .3s; }
@@ -675,7 +676,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .cert__open:hover { border-color: var(--line-strong); }
 .cert__open img { width: 100%; height: auto; aspect-ratio: 520 / 367; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); transition: scale .5s cubic-bezier(.2,.7,.2,1); }
 .cert__open:hover img { scale: 1.03; }
-.cert__body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem 1.2rem; background: var(--ink-2); flex: 1; }
+.cert__body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
 .cert__body b { font-size: var(--step-0); line-height: 1.3; }
 .cert__meta, .cert__cats { font-size: var(--step--1); color: var(--muted); }
 .cert__cats { color: var(--faint); }
@@ -724,6 +725,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .beyond h3 { margin: 0; font-size: var(--step-0); }
 .beyond p { margin: 0; color: var(--muted); font-size: var(--step--1); flex: 1; }
 .beyond .link { font-size: var(--step--1); width: fit-content; }
+.beyond .link--inline { font-size: inherit; color: var(--pass); text-decoration-color: rgb(var(--pass-rgb) / .45); font-weight: 600; }
 
 /* ---------- Contact + footer ---------- */
 .contact {
