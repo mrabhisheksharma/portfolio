@@ -69,6 +69,18 @@
     setTimeout(() => { text.textContent = "Copy"; b.classList.remove("is-done"); }, 2000);
   }));
 
+  /* Intro video: load the YouTube player only when someone presses play */
+  document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.dataset.yt;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    f.title = "Abhishek Sharma: Performance and QA Automation Engineer";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+    f.focus();
+  }));
+
   /* Typing role */
   const typeEl = document.querySelector(".type");
   if (typeEl) {
