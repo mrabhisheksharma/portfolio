@@ -450,6 +450,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 [data-theme="light"] .i-sun { display: none; }
 [data-theme="light"] .i-moon { display: block; }
 .nav__menu { display: none; }
+.nav__resume svg { fill: none; stroke: currentColor; stroke-width: 2.2; }
 
 /* ---------- Generic sections ---------- */
 .section { padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter); }
@@ -693,6 +694,14 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .gallery__count { max-width: var(--wrap); margin: 1rem auto 1.4rem; color: var(--muted); font-size: var(--step--1); }
 
 /* ---------- Beyond work ---------- */
+#beyond {
+  position: relative; isolation: isolate; overflow: hidden;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center top;
+}
+.water { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+#beyond .beyond li { background: rgb(var(--ink-rgb) / .72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#beyond .section-head p { color: var(--muted); }
 .beyond { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-block: 0; padding: 0; list-style: none; }
 .beyond li { grid-column: span 2; display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--ink); }
 .beyond li:nth-child(n+4) { grid-column: span 3; }
@@ -780,7 +789,8 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 @media (max-width: 560px) {
   .chip { padding: .5rem .9rem; font-size: var(--step--1); }
   .learn__cards { grid-template-columns: 1fr; }
-  .nav__end .btn--small { display: none; }
+  .nav__resume { width: 2.4rem; height: 2.4rem; padding: 0; justify-content: center; }
+  .nav__resume span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .bento > .card:not(.card--feature):not(.card--wide) { grid-column: 1 / -1; }
   .certs { grid-template-columns: 1fr; }
   .tool { padding: 1.1rem; }
