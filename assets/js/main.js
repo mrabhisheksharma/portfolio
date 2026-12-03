@@ -120,6 +120,23 @@
     addEventListener("pointerdown", () => cursor.classList.add("is-down"));
     addEventListener("pointerup", () => cursor.classList.remove("is-down"));
 
+    // Tiles tilt toward the pointer in 3D (Skills and Beyond work)
+    const MAX_TILT = 6;
+    document.querySelectorAll(".tilt").forEach((el) => {
+      el.addEventListener("pointerenter", () => el.classList.add("is-tilting"));
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--rx", `${(-py * 2 * MAX_TILT).toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${(px * 2 * MAX_TILT).toFixed(2)}deg`);
+        el.style.setProperty("--ts", "1.02");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.classList.remove("is-tilting");
+        for (const v of ["--rx", "--ry", "--ts"]) el.style.removeProperty(v);
+      });
+    });
+
     // Buttons lean slightly toward the pointer
     document.querySelectorAll(".btn").forEach((b) => {
       const bx = gsap.quickTo(b, "x", { duration: .4, ease: "power3.out" });

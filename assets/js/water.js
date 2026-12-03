@@ -1,7 +1,7 @@
 /* Water ripples for the "Beyond work" section.
    A small WebGL height-field simulation (the same approach as jquery.ripples by Pim Schreurs, MIT),
-   rewritten without jQuery. Ripples follow the pointer and bend a faint graph-paper grid underneath.
-   Skipped for reduced motion or when the GPU can't render to float textures: the grid then stays static. */
+   rewritten without jQuery. Gentle ripples follow the pointer over soft colour glows.
+   Skipped for reduced motion or when the GPU can't render to float textures. */
 (() => {
   const section = document.getElementById("beyond");
   if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -72,7 +72,7 @@
       float spec = pow(max(0.0, dot(offset, dir)), 4.0);
       float shade = pow(max(0.0, dot(offset, -dir)), 4.0);
       vec4 c = texture2D(bg, coord + offset * perturbance);
-      gl_FragColor = vec4(c.rgb + spec * light - shade * 0.12, 1.0);
+      gl_FragColor = vec4(c.rgb + spec * light - shade * 0.07, 1.0);
     }`;
 
   function program(fs) {
@@ -126,7 +126,7 @@
     read = 1 - read;
   }
 
-  /* ---------- Background: graph paper drawn in the theme's colours ---------- */
+  /* ---------- Background: soft colour glows in the theme's colours ---------- */
   const bgTex = gl.createTexture();
   let bgDirty = true;
   function drawBackground() {
@@ -141,14 +141,8 @@
       gr.addColorStop(0, `rgba(${rgb.split(/\s+/).join(",")},${a})`); gr.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
     };
-    glow(w * 0.12, h * 0.2, w * 0.35, v("--pass-rgb"), 0.10);
-    glow(w * 0.88, h * 0.85, w * 0.35, v("--trace-rgb"), 0.10);
-    g.strokeStyle = v("--line"); g.lineWidth = Math.max(1, s); g.globalAlpha = 0.9;
-    const step = 48 * s;
-    g.beginPath();
-    for (let x = (w % step) / 2; x < w; x += step) { g.moveTo(Math.round(x) + 0.5, 0); g.lineTo(Math.round(x) + 0.5, h); }
-    for (let y = 0; y < h; y += step) { g.moveTo(0, Math.round(y) + 0.5); g.lineTo(w, Math.round(y) + 0.5); }
-    g.stroke();
+    glow(w * 0.15, h * 0.25, w * 0.45, v("--pass-rgb"), 0.14);
+    glow(w * 0.85, h * 0.8, w * 0.45, v("--trace-rgb"), 0.14);
     gl.bindTexture(gl.TEXTURE_2D, bgTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -191,11 +185,11 @@
   let lastDrop = 0;
   section.addEventListener("pointermove", (e) => {
     const now = performance.now();
-    if (now - lastDrop < 28) return;
+    if (now - lastDrop < 45) return;
     lastDrop = now;
-    drop(e.clientX, e.clientY, e.pointerType === "touch" ? 26 : 22, 0.028);
+    drop(e.clientX, e.clientY, e.pointerType === "touch" ? 22 : 18, 0.012);
   }, { passive: true });
-  section.addEventListener("pointerdown", (e) => drop(e.clientX, e.clientY, 34, 0.09), { passive: true });
+  section.addEventListener("pointerdown", (e) => drop(e.clientX, e.clientY, 30, 0.05), { passive: true });
 
   /* ---------- Loop: runs only while visible, sleeps when the water is calm ---------- */
   let visible = false, running = false, calmAt = 0, ambientAt = 0;
@@ -206,7 +200,7 @@
     if (now > ambientAt) { // an occasional drop so the effect shows on touch screens too
       ambientAt = now + 2600 + Math.random() * 2400;
       const r = section.getBoundingClientRect();
-      drop(r.left + r.width * (0.1 + Math.random() * 0.8), r.top + r.height * (0.15 + Math.random() * 0.7), 28, 0.05, false);
+      drop(r.left + r.width * (0.1 + Math.random() * 0.8), r.top + r.height * (0.15 + Math.random() * 0.7), 26, 0.03, false);
     }
     pass(pUpdate, (u) => gl.uniform2f(u.delta, 1 / simW, 1 / simH));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -216,7 +210,7 @@
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, targets[read].tex);
     gl.uniform1i(pRender.u.bg, 0); gl.uniform1i(pRender.u.ripples, 1);
     gl.uniform2f(pRender.u.delta, 1 / simW, 1 / simH);
-    gl.uniform1f(pRender.u.perturbance, 0.045);
+    gl.uniform1f(pRender.u.perturbance, 0.025);
     gl.uniform1f(pRender.u.light, document.documentElement.dataset.theme === "light" ? 0.35 : 0.55);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     requestAnimationFrame(frame);
