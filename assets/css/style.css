@@ -38,6 +38,7 @@
   --on-fail: #2A0806;
   --pass-rgb: 75 227 160; --warn-rgb: 246 181 70; --fail-rgb: 242 113 107; --trace-rgb: 127 166 255;
   --ink-rgb: 14 20 36; --ink2-rgb: 19 27 47; --ink3-rgb: 26 36 64; --text-rgb: 231 235 243; --shadow-rgb: 0 0 0;
+  --glow-alpha: .08;
   color-scheme: dark;
 
   --sans: "Bricolage", ui-sans-serif, system-ui, sans-serif;
@@ -66,6 +67,7 @@
   --on-pass: #FFFFFF; --on-warn: #FFFFFF; --on-fail: #FFFFFF;
   --pass-rgb: 10 127 85; --warn-rgb: 168 106 8; --fail-rgb: 201 56 58; --trace-rgb: 47 91 211;
   --ink-rgb: 244 246 250; --ink2-rgb: 255 255 255; --ink3-rgb: 235 239 246; --text-rgb: 16 24 48; --shadow-rgb: 30 45 80;
+  --glow-alpha: .17;
   color-scheme: light;
 }
 /* The terminal log stays dark in both themes */
@@ -419,7 +421,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   opacity: 0; transition: opacity .35s;
   background:
-    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--pass-rgb) / .08), transparent 65%);
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--pass-rgb) / var(--glow-alpha)), transparent 65%);
   box-shadow: inset 0 0 0 1px rgb(var(--pass-rgb) / .0);
 }
 .glow:hover::after { opacity: 1; }
@@ -648,6 +650,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .stack__row:hover dt { color: var(--pass); }
 
 /* ---------- 3D tilt tiles (Skills, Beyond work) ---------- */
+.tools, .beyond { position: relative; } /* cards measure their position from the group */
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
   transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s;
@@ -655,9 +658,9 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   box-shadow: 0 5px 0 var(--line), 0 18px 30px -18px rgb(var(--shadow-rgb) / .35);
 }
 .tilt.is-tilting { transition: transform .12s ease-out, box-shadow .4s ease, border-color .3s; }
-.tilt:hover { box-shadow: 0 7px 0 var(--line-strong), 0 26px 40px -16px rgb(var(--shadow-rgb) / .45); }
+.tilt.is-tilting { border-color: rgb(var(--pass-rgb) / .45); box-shadow: 0 7px 0 rgb(var(--pass-rgb) / .35), 0 26px 40px -16px rgb(var(--shadow-rgb) / .45); }
 .tilt .tool__icon, .tilt > svg { transition: translate .4s cubic-bezier(.2,.8,.2,1); }
-.tilt:hover .tool__icon, .tilt:hover > svg { translate: 0 -3px; }
+.tilt.is-tilting .tool__icon, .tilt.is-tilting > svg { translate: 0 -3px; }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .tilt { transform: none; }
 }

@@ -120,21 +120,28 @@
     addEventListener("pointerdown", () => cursor.classList.add("is-down"));
     addEventListener("pointerup", () => cursor.classList.remove("is-down"));
 
-    // Tiles tilt toward the pointer in 3D (Skills and Beyond work)
+    // Tiles tilt toward the pointer in 3D (Skills and Beyond work).
+    // The pointer is tracked on the (untilted) group, using each card's untransformed layout box,
+    // so a tilting card can't slip out from under the cursor and flicker back flat.
     const MAX_TILT = 6;
-    document.querySelectorAll(".tilt").forEach((el) => {
-      el.addEventListener("pointerenter", () => el.classList.add("is-tilting"));
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty("--rx", `${(-py * 2 * MAX_TILT).toFixed(2)}deg`);
-        el.style.setProperty("--ry", `${(px * 2 * MAX_TILT).toFixed(2)}deg`);
-        el.style.setProperty("--ts", "1.02");
+    document.querySelectorAll(".tools, .beyond").forEach((group) => {
+      const cards = [...group.querySelectorAll(".tilt")];
+      let active = null;
+      const reset = (c) => { c.classList.remove("is-tilting"); for (const v of ["--rx", "--ry", "--ts"]) c.style.removeProperty(v); };
+      group.addEventListener("pointermove", (e) => {
+        const g = group.getBoundingClientRect();
+        const x = e.clientX - g.left, y = e.clientY - g.top;
+        const card = cards.find((c) => x >= c.offsetLeft && x <= c.offsetLeft + c.offsetWidth && y >= c.offsetTop && y <= c.offsetTop + c.offsetHeight);
+        if (active && active !== card) reset(active);
+        active = card || null;
+        if (!card) return;
+        const px = (x - card.offsetLeft) / card.offsetWidth - 0.5, py = (y - card.offsetTop) / card.offsetHeight - 0.5;
+        card.classList.add("is-tilting");
+        card.style.setProperty("--rx", `${(-py * 2 * MAX_TILT).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(px * 2 * MAX_TILT).toFixed(2)}deg`);
+        card.style.setProperty("--ts", "1.02");
       });
-      el.addEventListener("pointerleave", () => {
-        el.classList.remove("is-tilting");
-        for (const v of ["--rx", "--ry", "--ts"]) el.style.removeProperty(v);
-      });
+      group.addEventListener("pointerleave", () => { if (active) reset(active); active = null; });
     });
 
     // Buttons lean slightly toward the pointer

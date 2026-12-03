@@ -60,7 +60,7 @@
       gl_FragColor = info;
     }`;
   const RENDER = HEAD + `
-    uniform sampler2D bg; uniform sampler2D ripples; uniform vec2 delta; uniform float perturbance; uniform float light;
+    uniform sampler2D bg; uniform sampler2D ripples; uniform vec2 delta; uniform float perturbance; uniform float light; uniform float shadeK; uniform vec3 tint;
     void main() {
       float h = texture2D(ripples, coord).r;
       float hx = texture2D(ripples, vec2(coord.x + delta.x, coord.y)).r;
@@ -69,10 +69,11 @@
       vec3 dy = vec3(0.0, hy - h, delta.y);
       vec2 offset = -normalize(cross(dy, dx)).xz;
       vec2 dir = normalize(vec2(-0.6, 1.0));
-      float spec = pow(max(0.0, dot(offset, dir)), 4.0);
-      float shade = pow(max(0.0, dot(offset, -dir)), 4.0);
+      float sl = dot(offset, dir);               // slope facing the light (+) or away from it (-)
+      float spec = pow(max(0.0, sl), 2.0);
+      float shade = pow(max(0.0, -sl), 2.0);
       vec4 c = texture2D(bg, coord + offset * perturbance);
-      gl_FragColor = vec4(c.rgb + spec * light - shade * 0.07, 1.0);
+      gl_FragColor = vec4(c.rgb + tint * spec * light - shade * shadeK, 1.0);
     }`;
 
   function program(fs) {
@@ -187,9 +188,9 @@
     const now = performance.now();
     if (now - lastDrop < 45) return;
     lastDrop = now;
-    drop(e.clientX, e.clientY, e.pointerType === "touch" ? 22 : 18, 0.012);
+    drop(e.clientX, e.clientY, e.pointerType === "touch" ? 24 : 20, 0.02);
   }, { passive: true });
-  section.addEventListener("pointerdown", (e) => drop(e.clientX, e.clientY, 30, 0.05), { passive: true });
+  section.addEventListener("pointerdown", (e) => drop(e.clientX, e.clientY, 32, 0.07), { passive: true });
 
   /* ---------- Loop: runs only while visible, sleeps when the water is calm ---------- */
   let visible = false, running = false, calmAt = 0, ambientAt = 0;
@@ -200,7 +201,7 @@
     if (now > ambientAt) { // an occasional drop so the effect shows on touch screens too
       ambientAt = now + 2600 + Math.random() * 2400;
       const r = section.getBoundingClientRect();
-      drop(r.left + r.width * (0.1 + Math.random() * 0.8), r.top + r.height * (0.15 + Math.random() * 0.7), 26, 0.03, false);
+      drop(r.left + r.width * (0.1 + Math.random() * 0.8), r.top + r.height * (0.15 + Math.random() * 0.7), 28, 0.045, false);
     }
     pass(pUpdate, (u) => gl.uniform2f(u.delta, 1 / simW, 1 / simH));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -210,8 +211,12 @@
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, targets[read].tex);
     gl.uniform1i(pRender.u.bg, 0); gl.uniform1i(pRender.u.ripples, 1);
     gl.uniform2f(pRender.u.delta, 1 / simW, 1 / simH);
-    gl.uniform1f(pRender.u.perturbance, 0.025);
-    gl.uniform1f(pRender.u.light, document.documentElement.dataset.theme === "light" ? 0.35 : 0.55);
+    gl.uniform1f(pRender.u.perturbance, 0.03);
+    const isLight = document.documentElement.dataset.theme === "light";
+    gl.uniform1f(pRender.u.light, isLight ? 0.8 : 0.55);
+    gl.uniform1f(pRender.u.shadeK, isLight ? 0.4 : 0.3);
+    // light theme: highlights tinted green-blue (white on white would vanish); dark theme: white highlights
+    if (isLight) gl.uniform3f(pRender.u.tint, -0.35, 0.02, -0.05); else gl.uniform3f(pRender.u.tint, 1.0, 1.0, 1.0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     requestAnimationFrame(frame);
   }
